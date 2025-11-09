@@ -1,0 +1,45 @@
+# .htaccess for ClusterPro
+# Security and configuration
+
+# Protect sensitive files
+<Files "config.php">
+    Require all denied
+</Files>
+
+<Files "functions.php">
+    Require all denied
+</Files>
+
+<Files "*.sql">
+    Require all denied
+</Files>
+
+# Note: Direct access to uploads folder should be controlled via application logic
+
+# Prevent directory listing
+Options -Indexes
+
+# Custom error pages
+ErrorDocument 404 /clusterProo/404.php
+ErrorDocument 500 /clusterProo/500.php
+
+# URL rewriting (optional)
+# RewriteEngine On
+# RewriteBase /clusterPro/
+# RewriteCond %{REQUEST_FILENAME} !-f
+# RewriteCond %{REQUEST_FILENAME} !-d
+# RewriteRule ^(.*)$ index.php?page=$1 [L,QSA]
+
+# Security headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options nosniff
+    Header always set X-Frame-Options DENY
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# PHP configuration (if allowed)
+# php_value upload_max_filesize 2M
+# php_value post_max_size 8M
+# php_value memory_limit 256M
+# php_value max_execution_time 300
